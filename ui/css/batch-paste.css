@@ -1,0 +1,420 @@
+/* ==================== TAB: LIVE PASTE ==================== */
+.live-actions-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.live-textarea {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: var(--bg-viewer);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    color: var(--text-code);
+    font-family: var(--font-mono);
+    font-size: var(--code-font-size);
+    line-height: 1.6;
+    padding: 1.15rem;
+    outline: none;
+    resize: none;
+    user-select: text;
+}
+
+.live-textarea:focus {
+    border-color: var(--accent-primary);
+}
+
+/* ==================== TAB: BATCH SCANNER ==================== */
+.batch-controls {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.batch-path-group {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    min-width: 280px;
+}
+
+.batch-path-input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    outline: none;
+    user-select: text;
+}
+
+.batch-filter-bar {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.batch-search-box {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    padding: 0.35rem 0.65rem;
+}
+
+.batch-search-box input {
+    flex: 1;
+    width: auto;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+}
+
+.batch-ignore-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.batch-ignore-input {
+    width: 195px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.32rem 0.55rem;
+    outline: none;
+    user-select: text;
+}
+
+.batch-ignore-input::placeholder {
+    color: var(--text-muted);
+}
+
+.batch-toggle-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: var(--bg-pill);
+    border: 1px solid var(--border-subtle);
+    white-space: nowrap;
+}
+
+.batch-toggle-check:hover {
+    color: var(--text-strong);
+}
+
+.batch-toggle-check input {
+    accent-color: var(--accent-border);
+    cursor: pointer;
+}
+
+.batch-ext-pills {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Language Breakdown Bar */
+.batch-lang-bar-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 0.65rem;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.batch-lang-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-pill);
+    overflow: hidden;
+    display: flex;
+    gap: 1px;
+}
+
+.lang-bar-seg {
+    height: 100%;
+    transition: width 0.25s ease, opacity 0.15s ease;
+    cursor: pointer;
+}
+
+.lang-bar-seg:hover {
+    opacity: 0.85;
+}
+
+.batch-lang-chips {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.lang-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--bg-pill);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.lang-chip:hover {
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+}
+
+.lang-chip.active {
+    background: var(--accent-primary-soft);
+    border-color: var(--accent-border);
+    color: var(--text-strong);
+}
+
+.lang-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.lang-chip-pct {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.batch-table-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.batch-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.batch-table {
+    width: 100%;
+    min-inline-size: 720px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.825rem;
+}
+
+.batch-table th {
+    background: var(--bg-table-head);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 0.65rem 0.95rem;
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.batch-table th:has(> button) {
+    padding: 0;
+}
+
+.th-sort-btn {
+    width: 100%;
+    min-height: 36px;
+    padding: 0.65rem 0.95rem;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    transition: color 0.15s, background 0.15s;
+}
+.th-sort-btn.align-right {
+    justify-content: flex-end;
+    text-align: right;
+}
+.th-sort-btn:hover {
+    color: var(--text-strong);
+    background: var(--bg-card-hover);
+}
+.sort-icon {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    color: var(--text-strong);
+}
+.batch-table th[aria-sort="ascending"] .sort-icon::after {
+    content: ' ▲';
+}
+.batch-table th[aria-sort="descending"] .sort-icon::after {
+    content: ' ▼';
+}
+
+.row-inspect-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 24px;
+}
+.row-inspect-btn:hover {
+    color: var(--text-strong);
+}
+
+.row-inspect-arrow {
+    opacity: 0.45;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+}
+
+.batch-table td {
+    padding: 0.6rem 0.95rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.batch-table tbody tr {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.batch-table tbody tr:hover td {
+    background: var(--accent-primary-soft);
+}
+
+.batch-table tbody tr:hover td:first-child {
+    color: var(--text-strong);
+}
+
+.td-mono {
+    font-family: var(--font-mono);
+}
+.td-lang {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.td-num-total {
+    text-align: right;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+.td-num-empty {
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.td-num-content {
+    text-align: right;
+    color: var(--text-secondary);
+}
+.td-num-size {
+    text-align: right;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.batch-empty-cell {
+    padding: 2rem 1rem;
+    text-align: center;
+    border: none;
+}
+
+.batch-status-cell {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--text-secondary);
+}
+
+.batch-error-cell {
+    text-align: center;
+    color: var(--color-danger);
+    padding: 2rem;
+}
+
+.batch-load-more-cell {
+    text-align: center;
+    padding: 0.85rem;
+    background: var(--bg-pill);
+    border-top: 1px dashed var(--border-subtle);
+}
+
+.batch-load-more-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-right: 0.85rem;
+}
+
+.batch-footer {
+    background: var(--bg-table-foot);
+    padding: 0.65rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.batch-summary-lbl {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.batch-export-actions {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+

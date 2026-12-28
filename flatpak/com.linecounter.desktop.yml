@@ -24,7 +24,7 @@ modules:
       - install -D -m755 linecounter /app/bin/linecounter
       - install -D -m644 linecounter.png /app/share/icons/hicolor/256x256/apps/com.linecounter.desktop.png
       - install -D -m644 linecounter.svg /app/share/icons/hicolor/scalable/apps/com.linecounter.desktop.svg
-      - install -D -m644 LineCounter.desktop /app/share/applications/com.linecounter.desktop.desktop
+      - install -D -m644 flatpak/com.linecounter.desktop.desktop /app/share/applications/com.linecounter.desktop.desktop
       - install -D -m644 flatpak/com.linecounter.desktop.metainfo.xml /app/share/metainfo/com.linecounter.desktop.metainfo.xml
     sources:
       - type: dir

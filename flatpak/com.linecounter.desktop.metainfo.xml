@@ -13,8 +13,8 @@
     </p>
   </description>
   <launchable type="desktop-id">com.linecounter.desktop.desktop</launchable>
-  <url type="homepage">https://github.com/amma-dada</url>
-  <url type="bugtracker">https://github.com/amma-dada</url>
+  <url type="homepage">https://github.com/amma-dada/linecounter</url>
+  <url type="bugtracker">https://github.com/amma-dada/linecounter/issues</url>
   <categories>
     <category>Development</category>
     <category>Utility</category>
@@ -27,7 +27,7 @@
   <developer id="com.linecounter.desktop">
     <name>Mortada (Dada)</name>
   </developer>
-  <developer_name>Mortada (Dada)</developer_name>
+  <content_rating type="oars-1.1" />
   <releases>
     <release version="1.0.0" date="2026-11-04">
       <description>

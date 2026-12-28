@@ -1,0 +1,22 @@
+# Secrets
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+*.priv
+keys.txt
+
+# Build outputs, binaries & caches
+target/
+src-tauri/target/
+dist/
+build/
+node_modules/
+flatpak/build/
+flatpak/repo/
+flatpak/.flatpak-builder/
+.flatpak-builder/
+linecounter
+linecounter-desktop
+*.exe

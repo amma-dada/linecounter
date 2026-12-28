@@ -10,6 +10,7 @@
     <a href="https://github.com/amma-dada/linecounter/releases"><img src="https://img.shields.io/github/v/release/amma-dada/linecounter?color=blue&label=Download" alt="Latest Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
     <img src="https://img.shields.io/badge/Logo-Protected-green.svg" alt="Logo Protected">
+    <a href="docs/DOCUMENTATION.md"><img src="https://img.shields.io/badge/Docs-Settings_%26_Guide-6366f1.svg" alt="Documentation"></a>
     <a href="https://ko-fi.com/dada0mortada"><img src="https://img.shields.io/badge/Support-Ko--fi-ff5e5b.svg" alt="Buy Me a Tea"></a>
   </p>
 </div>
@@ -85,10 +86,10 @@ For **Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin OS, and elementary OS**:
 
 ```bash
 # 1. Download the package
-wget https://github.com/amma-dada/linecounter/releases/latest/download/linecounter_1.0.0_amd64.deb
+wget https://github.com/amma-dada/linecounter/releases/latest/download/LineCounter-Linux.deb
 
 # 2. Install the package
-sudo dpkg -i linecounter_1.0.0_amd64.deb
+sudo dpkg -i LineCounter-Linux.deb
 
 # 3. Resolve any missing system libraries if prompted
 sudo apt install -f
@@ -132,10 +133,14 @@ flatpak run com.linecounter.desktop
 - **Accurate Empty Line Counting**: Distinguishes between pure empty lines (`\n`), whitespace-only lines, and content lines.
 - **Ultra-Fast Parallel Engine**: SIMD-accelerated line scanning in Rust (`memchr` + `rayon`).
 - **Universal Drag & Drop**: Drop files or entire folders anywhere on the window or into embedded dropzones.
-- **Single File Inspector**: Line-by-line syntax viewer, empty-line navigation, and 1-click cleaned code export.
-- **In-App Code Editor**: Built-in editor with Find & Replace (<kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>H</kbd>), jump to line (<kbd>Ctrl</kbd>+<kbd>G</kbd>), and soft line wrap (<kbd>Ctrl</kbd>+<kbd>W</kbd>).
-- **Batch Scanner & Export**: Scan directories and export results as Markdown tables or CSV files.
+- **Single File Inspector**: Line-by-line syntax viewer, composition breakdown bar, recent files/folders history, empty-line navigation, and 1-click cleaned code export.
+- **In-App Code Editor**: Built-in editor with Find & Replace (<kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>H</kbd>, Match Case toggle), jump to line (<kbd>Ctrl</kbd>+<kbd>G</kbd>), and soft line wrap (<kbd>Ctrl</kbd>+<kbd>W</kbd>).
+- **Batch Scanner & Export**: Scan directories, refresh results, and export filtered/sorted results (with totals) as Markdown tables or CSV files.
+- **Live Paste Counter**: Real-time line/empty/whitespace breakdown with 1-click Cleaned text and Summary export.
+- **4 Themes**: **Obsidian**, **Light**, **Dark**, and **System** (follows OS preference live), with custom icons.
 - **Self-Contained**: Ships with all dependencies bundled inside the application binary.
+
+> 📖 For a complete guide to every setting, counting rule, viewer tool, ignore pattern, binary/diagram inspector, and CLI option, see the **[Full Documentation & Settings Guide](docs/DOCUMENTATION.md)**.
 
 ---
 
@@ -192,7 +197,20 @@ linecounter path/to/file.py
 
 # Recursively scan a folder
 linecounter path/to/project
+
+# Emit JSON output (for CI/CD & scripts)
+linecounter path/to/project --json
+
+# Count from stdin
+cat path/to/file.py | linecounter -
 ```
+
+### CLI Options
+- `--no-recursive`: Scan only the top level of a directory.
+- `--editor-mode`: Count a trailing empty line when a file ends with a newline.
+- `--strict-empty`: Treat whitespace-only lines as content lines.
+- `--json`: Print structured JSON output.
+- `-h`, `--help` / `-V`, `--version`: Show usage or version information.
 
 ---
 

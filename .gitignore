@@ -30,6 +30,7 @@ flatpak/.flatpak-builder/
 # Compiled Binaries
 linecounter-desktop
 linecounter
+*.exe
 
 # IDE & Editor configuration
 .idea/
@@ -48,3 +49,12 @@ ehthumbs.db
 
 # Logs
 *.log
+
+# Secrets
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+*.priv
+keys.txt

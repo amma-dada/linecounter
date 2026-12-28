@@ -30,6 +30,13 @@ jobs:
       - name: Setup Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Cache Cargo Dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            src-tauri
+
       - name: Setup Node.js (for Tauri bundler)
         uses: actions/setup-node@v4
         with:
@@ -41,13 +48,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
 
+      - name: Run Rust Unit Tests
+        run: cargo test
+
       - name: Build Terminal CLI Tool
         run: cargo build --release
 
       - name: Build Desktop Application & Installer
         shell: bash
         run: |
-          npm install -g @tauri-apps/cli
+          npm install -g @tauri-apps/cli@^2
           if (cd src-tauri && npx tauri build); then
             echo "Tauri build completed successfully."
           else
@@ -112,6 +122,16 @@ jobs:
               fi
             done
           fi
+          # AppImage Package
+          if [ -d "src-tauri/target/release/bundle/appimage" ]; then
+            for f in src-tauri/target/release/bundle/appimage/*.AppImage; do
+              if [ -f "$f" ]; then
+                cp "$f" dist/LineCounter-Linux.AppImage
+                chmod +x dist/LineCounter-Linux.AppImage
+                break
+              fi
+            done
+          fi
           ls -la dist
 
       - name: Upload Build Artifacts
@@ -119,6 +139,30 @@ jobs:
         with:
           name: LineCounter-${{ matrix.os }}
           path: dist/*
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run cargo-deny (CLI)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          manifest-path: ./Cargo.toml
+          arguments: --config deny.toml
+      - name: Run cargo-deny (Tauri)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          manifest-path: src-tauri/Cargo.toml
+          arguments: --config deny.toml
+      - name: Scan for leaked secrets (gitleaks)
+        run: |
+          curl -sSLf https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz \
+            | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --verbose
 
   release:
     needs: build

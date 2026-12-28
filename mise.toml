@@ -1,0 +1,6 @@
+[tools]
+node = "22"
+cargo-deny = "latest"
+sops = "latest"
+age = "latest"
+gitleaks = "latest"

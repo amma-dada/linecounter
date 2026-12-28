@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "schedule:weekly"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Pinned by upstream Tauri v2 GTK3 ecosystem (glib 0.18); see deny.toml",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["glib"],
+      "enabled": false
+    },
+    {
+      "groupName": "cargo-non-major",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "groupName": "github-actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

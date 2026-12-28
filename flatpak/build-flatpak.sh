@@ -32,9 +32,13 @@ REPO_DIR="${SCRIPT_DIR}/repo"
 rm -rf "${BUILD_DIR}"
 mkdir -p "${BUILD_DIR}" "${REPO_DIR}"
 
-# 2. Initialize Flatpak directory using installed GNOME Platform 50
-echo "Initializing container sandbox (org.gnome.Platform 50)..."
-flatpak build-init "${BUILD_DIR}" com.linecounter.desktop org.gnome.Platform org.gnome.Platform 50
+# 2. Initialize Flatpak directory using installed GNOME Platform runtime
+if [ -z "${GNOME_RUNTIME_VERSION:-}" ]; then
+    GNOME_RUNTIME_VERSION="$(flatpak list --runtime --columns=application,branch 2>/dev/null | awk '$1 == "org.gnome.Platform" { print $2 }' | sort -Vr | head -n1)"
+    GNOME_RUNTIME_VERSION="${GNOME_RUNTIME_VERSION:-47}"
+fi
+echo "Initializing container sandbox (org.gnome.Platform ${GNOME_RUNTIME_VERSION})..."
+flatpak build-init "${BUILD_DIR}" com.linecounter.desktop org.gnome.Platform org.gnome.Platform "${GNOME_RUNTIME_VERSION}"
 
 # 3. Install binaries, icons, and metadata
 echo "Packaging application files..."

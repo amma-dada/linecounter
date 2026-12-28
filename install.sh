@@ -12,6 +12,7 @@ SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 if [ "$1" = "--uninstall" ] || [ "$1" = "-u" ]; then
     echo "Uninstalling LineCounter..."
     rm -f "${HOME}/.local/bin/linecounter"
+    rm -f "${HOME}/.local/bin/linecounter-desktop"
     rm -f "${HOME}/.local/share/applications/com.linecounter.desktop.desktop"
     rm -f "${HOME}/.local/share/applications/LineCounter.desktop"
     rm -f "${HOME}/Desktop/LineCounter.desktop"
@@ -47,7 +48,35 @@ mkdir -p "${BIN_DIR}"
 mkdir -p "${APP_DIR}"
 mkdir -p "${ICON_DIR}"
 
-# 1. Create launcher binary in ~/.local/bin/linecounter
+# Ensure binaries exist (or build them if cargo is available)
+if [ ! -f "${SOURCE_DIR}/linecounter-desktop" ] || [ ! -f "${SOURCE_DIR}/linecounter" ]; then
+    if command -v cargo >/dev/null 2>&1; then
+        echo "Building LineCounter binaries with cargo..."
+        if [ ! -f "${SOURCE_DIR}/linecounter" ]; then
+            cargo build --release --manifest-path "${SOURCE_DIR}/Cargo.toml"
+            cp "${SOURCE_DIR}/target/release/linecounter" "${SOURCE_DIR}/linecounter"
+        fi
+        if [ ! -f "${SOURCE_DIR}/linecounter-desktop" ]; then
+            cargo build --release --manifest-path "${SOURCE_DIR}/src-tauri/Cargo.toml"
+            cp "${SOURCE_DIR}/src-tauri/target/release/linecounter" "${SOURCE_DIR}/linecounter-desktop"
+        fi
+    else
+        echo "Error: Prebuilt binaries 'linecounter' and 'linecounter-desktop' were not found in ${SOURCE_DIR}, and cargo is not installed." >&2
+        exit 1
+    fi
+fi
+
+# 1. Create launcher wrappers in ~/.local/bin/
+cat <<EOF > "${BIN_DIR}/linecounter-desktop"
+#!/usr/bin/env bash
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+export GSK_RENDERER=ngl
+export GTK_USE_PORTAL=1
+export GIO_USE_PORTALS=1
+exec "${SOURCE_DIR}/linecounter-desktop" "\$@"
+EOF
+chmod +x "${BIN_DIR}/linecounter-desktop"
+
 cat <<EOF > "${BIN_DIR}/linecounter"
 #!/usr/bin/env bash
 export WEBKIT_DISABLE_DMABUF_RENDERER=1
@@ -61,7 +90,7 @@ else
 fi
 EOF
 chmod +x "${BIN_DIR}/linecounter"
-echo "✓ Installed executable: ${BIN_DIR}/linecounter"
+echo "✓ Installed executables: ${BIN_DIR}/linecounter and ${BIN_DIR}/linecounter-desktop"
 
 # 2. Install Application Icons
 mkdir -p "${HOME}/.local/share/pixmaps"
@@ -75,20 +104,21 @@ fi
 
 if [ -f "${SOURCE_DIR}/linecounter.png" ]; then
     if python3 -c "from PIL import Image" >/dev/null 2>&1; then
-        python3 -c "
+        python3 - "${SOURCE_DIR}/linecounter.png" <<'PYEOF'
 import os
+import sys
 from PIL import Image
 
-src_img = Image.open('${SOURCE_DIR}/linecounter.png')
-home = os.environ['HOME']
+src_img = Image.open(sys.argv[1])
+home = os.environ["HOME"]
 
 for sz in [512, 256, 128, 64, 48, 32, 24, 16]:
-    dir_path = f'{home}/.local/share/icons/hicolor/{sz}x{sz}/apps'
+    dir_path = f"{home}/.local/share/icons/hicolor/{sz}x{sz}/apps"
     os.makedirs(dir_path, exist_ok=True)
     resized = src_img.resize((sz, sz), Image.Resampling.LANCZOS)
-    resized.save(f'{dir_path}/com.linecounter.desktop.png')
-    resized.save(f'{dir_path}/linecounter.png')
-"
+    resized.save(f"{dir_path}/com.linecounter.desktop.png")
+    resized.save(f"{dir_path}/linecounter.png")
+PYEOF
     else
         for size in 512 256 128 64 48 32 24 16; do
             target_dir="${HOME}/.local/share/icons/hicolor/${size}x${size}/apps"
@@ -111,7 +141,7 @@ Type=Application
 Name=LineCounter
 GenericName=Code & Line Counter
 Comment=Accurately count all lines in files and directories (including empty lines)
-Exec=${BIN_DIR}/linecounter %F
+Exec=${BIN_DIR}/linecounter-desktop %F
 Icon=com.linecounter.desktop
 Terminal=false
 Categories=Utility;Development;TextEditor;
@@ -123,11 +153,11 @@ Actions=ScanFolder;NewPaste;
 
 [Desktop Action ScanFolder]
 Name=Batch Scan Folder
-Exec=${BIN_DIR}/linecounter %F
+Exec=${BIN_DIR}/linecounter-desktop %F
 
 [Desktop Action NewPaste]
 Name=Open Live Counter
-Exec=${BIN_DIR}/linecounter
+Exec=${BIN_DIR}/linecounter-desktop
 EOF
 chmod +x "${APP_DIR}/com.linecounter.desktop.desktop"
 echo "✓ Installed desktop entry: ${APP_DIR}/com.linecounter.desktop.desktop"
