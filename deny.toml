@@ -8,6 +8,7 @@ targets = [
 yanked = "deny"
 ignore = [
     { id = "RUSTSEC-2024-0429", reason = "Pinned by upstream Tauri v2 GTK3 ecosystem (glib 0.18); VariantStrIter is not used" },
+    { id = "RUSTSEC-2026-0724", reason = "Pinned by upstream tauri-plugin-opener 2.7.2 (zbus ^5.9); LineCounter only opens local files/URLs and exposes no D-Bus service" },
 ]
 
 [licenses]
